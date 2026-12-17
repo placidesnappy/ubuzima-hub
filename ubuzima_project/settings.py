@@ -101,7 +101,7 @@ LANGUAGE_CODE = 'en'
 LANGUAGES = [
     ('en', 'English'),
     ('rw', 'Kinyarwanda'),
-    ('fr', 'french'),
+    ('fr', 'French'),
 ]
 
 # Translations for interface text live in locale/rw/LC_MESSAGES/django.po
