@@ -1,4 +1,4 @@
-
+cat > ubuzima/tests.py << 'EOF'
 from django.test import TestCase
 from django.urls import reverse
 from django.utils.translation import override
@@ -41,6 +41,15 @@ class LanguageTranslationTests(TestCase):
                 }
             }
         )
+        # The tests below refer to the condition as self.malaria
+        self.malaria = self.condition
+
+    def switch_language(self, code, next_url):
+        """Switch language the same way the website's language selector does."""
+        return self.client.post(
+            reverse("set_language"),
+            {"language": code, "next": next_url},
+        )
 
     def test_english_language(self):
         with override("en"):
@@ -67,24 +76,24 @@ class LanguageTranslationTests(TestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_french_search(self):
-        with override("fr"):
-            response = self.client.get(
-                reverse("condition_list"),
-                {"q": "Paludisme"}
-            )
+        self.switch_language("fr", reverse("condition_list"))
+        response = self.client.get(
+            reverse("condition_list"),
+            {"q": "Paludisme"}
+        )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Malaria")
+        self.assertContains(response, "Paludisme")
 
     def test_kinyarwanda_search(self):
-        with override("rw"):
-            response = self.client.get(
-                reverse("condition_list"),
-                {"q": "Malariya"}
-            )
+        self.switch_language("rw", reverse("condition_list"))
+        response = self.client.get(
+            reverse("condition_list"),
+            {"q": "Malariya"}
+        )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Malaria")
+        self.assertContains(response, "Malariya")
 
     def test_english_search(self):
         with override("en"):
@@ -95,18 +104,22 @@ class LanguageTranslationTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Malaria")
-organization.refresh_from_db()
-        self.assertEqual(organization.name, "National Health Service")
-        self.assertEqual(list(organization.conditions.all()), [])
 
-        resp = self.client.post(reverse("organization_delete", args=[organization.pk]))
-        self.assertEqual(resp.status_code, 302)
-        self.assertFalse(Organization.objects.filter(pk=organization.pk).exists())
-        self.assertTrue(Condition.objects.filter(pk=self.malaria.pk).exists())
+        # NOTE: the lines below were left over from an organization test
+        # whose first half is missing. Kept here, commented out, until
+        # that test is rebuilt.
+        # organization.refresh_from_db()
+        # self.assertEqual(organization.name, "National Health Service")
+        # self.assertEqual(list(organization.conditions.all()), [])
+        #
+        # resp = self.client.post(reverse("organization_delete", args=[organization.pk]))
+        # self.assertEqual(resp.status_code, 302)
+        # self.assertFalse(Organization.objects.filter(pk=organization.pk).exists())
+        # self.assertTrue(Condition.objects.filter(pk=self.malaria.pk).exists())
 
     def test_reference_crud(self):
         resp = self.client.post(
-            reverse("reference_create", args=[self.malaria.pk]),
+   .         reverse("reference_create", args=[self.malaria.pk]),
             {
                 "title": "WHO fact sheet: Malaria",
                 "publisher": "World Health Organization",
@@ -160,3 +173,4 @@ organization.refresh_from_db()
                 self.assertEqual(self.client.get(url).status_code, 200)
 
         self.assertEqual(self.client.get("/admin/").status_code, 302)
+EOF

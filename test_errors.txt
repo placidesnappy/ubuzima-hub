@@ -1,0 +1,101 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 9 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, ubuzima
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying ubuzima.0001_initial... OK
+  Applying ubuzima.0002_category_icon_category_translations_and_more...test_english_language (ubuzima.tests.LanguageTranslationTests.test_english_language) ... ok
+test_english_search (ubuzima.tests.LanguageTranslationTests.test_english_search) ... ERROR
+test_french_language (ubuzima.tests.LanguageTranslationTests.test_french_language) ... ok
+test_french_search (ubuzima.tests.LanguageTranslationTests.test_french_search) ... FAIL
+test_kinyarwanda_language (ubuzima.tests.LanguageTranslationTests.test_kinyarwanda_language) ... ok
+test_kinyarwanda_search (ubuzima.tests.LanguageTranslationTests.test_kinyarwanda_search) ... FAIL
+test_language_switcher (ubuzima.tests.LanguageTranslationTests.test_language_switcher) ... ERROR
+test_list_pages (ubuzima.tests.LanguageTranslationTests.test_list_pages) ... ERROR
+test_reference_crud (ubuzima.tests.LanguageTranslationTests.test_reference_crud) ... ERROR
+
+======================================================================
+ERROR: test_english_search (ubuzima.tests.LanguageTranslationTests.test_english_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/home/second/ubuzima-hub/ubuzima/tests.py", line 98, in test_english_search
+    organization.refresh_from_db()
+    ^^^^^^^^^^^^
+NameError: name 'organization' is not defined. Did you mean: 'Organization'?
+
+======================================================================
+ERROR: test_language_switcher (ubuzima.tests.LanguageTranslationTests.test_language_switcher)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/home/second/ubuzima-hub/ubuzima/tests.py", line 136, in test_language_switcher
+    resp = self.switch_language("rw", reverse("home"))
+           ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'LanguageTranslationTests' object has no attribute 'switch_language'
+
+======================================================================
+ERROR: test_list_pages (ubuzima.tests.LanguageTranslationTests.test_list_pages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/home/second/ubuzima-hub/ubuzima/tests.py", line 153, in test_list_pages
+    reverse("condition_detail", args=[self.malaria.pk]),
+                                      ^^^^^^^^^^^^
+AttributeError: 'LanguageTranslationTests' object has no attribute 'malaria'
+
+======================================================================
+ERROR: test_reference_crud (ubuzima.tests.LanguageTranslationTests.test_reference_crud)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/home/second/ubuzima-hub/ubuzima/tests.py", line 109, in test_reference_crud
+    reverse("reference_create", args=[self.malaria.pk]),
+                                      ^^^^^^^^^^^^
+AttributeError: 'LanguageTranslationTests' object has no attribute 'malaria'
+
+======================================================================
+FAIL: test_french_search (ubuzima.tests.LanguageTranslationTests.test_french_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/home/second/ubuzima-hub/ubuzima/tests.py", line 77, in test_french_search
+    self.assertContains(response, "Malaria")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Couldn't find 'Malaria' in the following response
+b'<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="Ubuzima Hub \xe2\x80\x94 a health education and awareness platform.">\n    <title>Health condition directory</title>\n    <link rel="stylesheet" href="/static/ubuzima/style.css">\n</head>\n<body>\n    <header class="site-header">\n        <div class="nav-inner">\n            <a class="brand" href="/">\n                <span class="brand-mark" aria-hidden="true">\n                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">\n                        <path d="M12 5v14M5 12h14"/>\n                    </svg>\n                </span>\n                <span>Ubuzima Hub<small>Health education for everyone</small></span>\n            </a>\n\n            <nav class="main-nav">\n                <a href="/">Home</a>\n                <a href="/conditions/">Conditions</a>\n                <a href="/categories/">Categories</a>\n                <a href="/organizations/">Organizations</a>\n                <a href="/admin/">Admin</a>\n            </nav>\n\n            <form action="/i18n/setlang/" method="post" class="lang-switch" aria-label="Language">\n                <input type="hidden" name="csrfmiddlewaretoken" value="ho7vu3Mr2Wve81KnecnIU5p5zReVlQxjkJe4cdEbYDVKWmoql7dKNVyprfQCel0R">\n                <input type="hidden" name="next" value="/conditions/?q=Paludisme">\n                 <button type="submit" name="language" value="en"\n                     class="active">\n                     EN\n                 </button>\n\n                <button type="submit" name="language" value="fr"\n                    class="">\n                    FR\n                </button>\n\n                <button type="submit" name="language" value="rw"\n                    class="">\n                    RW\n                </button>\n            </form>\n        </div>\n    </header>\n\n    <main>\n        \n<div class="container">\n    <div class="card">\n        <div class="kicker">Explore</div>\n        <h1>Health condition directory</h1>\n        <p class="muted">Search and filter reliable information about sicknesses and health conditions.</p>\n\n        <form method="get" class="search-bar">\n            <div>\n                <label for="q">Search</label>\n                <input type="text" id="q" name="q" value="Paludisme" placeholder="Search by name, symptom, or topic...">\n            </div>\n            <div>\n                <label for="category">Category</label>\n                <select id="category" name="category">\n                    <option value="">All categories</option>\n                    \n                    <option value="1" >Diseases</option>\n                    \n                </select>\n            </div>\n            <div class="actions" style="margin:0;">\n                <button class="btn btn-primary" type="submit">Search</button>\n                <a class="btn btn-secondary" href="/conditions/">Clear</a>\n            </div>\n        </form>\n\n        <div class="actions" style="margin-top:0;">\n            <a class="btn btn-secondary" href="/conditions/add/">Add condition</a>\n        </div>\n    </div>\n\n    <p class="meta" style="margin:1.25rem 0 .75rem;">0 results</p>\n\n    <div class="grid grid-3">\n        \n        <div class="card">No conditions found. Try another search or add a condition.</div>\n        \n    </div>\n</div>\n\n    </main>\n\n    <footer class="site-footer">\n        <div class="footer-inner">\n            <div>\n                <strong>Ubuzima Hub</strong> \xe2\x80\x94 a health education and awareness platform.\n            </div>\n            <div class="notice" style="max-width: 620px; margin: 0;">\n                Educational only: This information supports learning and awareness. It is not a diagnosis and does not replace advice from a qualified healthcare professional.\n            </div>\n        </div>\n    </footer>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_kinyarwanda_search (ubuzima.tests.LanguageTranslationTests.test_kinyarwanda_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/home/second/ubuzima-hub/ubuzima/tests.py", line 87, in test_kinyarwanda_search
+    self.assertContains(response, "Malaria")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Couldn't find 'Malaria' in the following response
+b'<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="Ubuzima Hub \xe2\x80\x94 a health education and awareness platform.">\n    <title>Health condition directory</title>\n    <link rel="stylesheet" href="/static/ubuzima/style.css">\n</head>\n<body>\n    <header class="site-header">\n        <div class="nav-inner">\n            <a class="brand" href="/">\n                <span class="brand-mark" aria-hidden="true">\n                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">\n                        <path d="M12 5v14M5 12h14"/>\n                    </svg>\n                </span>\n                <span>Ubuzima Hub<small>Health education for everyone</small></span>\n            </a>\n\n            <nav class="main-nav">\n                <a href="/">Home</a>\n                <a href="/conditions/">Conditions</a>\n                <a href="/categories/">Categories</a>\n                <a href="/organizations/">Organizations</a>\n                <a href="/admin/">Admin</a>\n            </nav>\n\n            <form action="/i18n/setlang/" method="post" class="lang-switch" aria-label="Language">\n                <input type="hidden" name="csrfmiddlewaretoken" value="OhjpBjUbCQSRZfbRN8uye9fEU7E55V8dqG1UHvQLqpafQVT8fJqt31gAQpnRh28j">\n                <input type="hidden" name="next" value="/conditions/?q=Malariya">\n                 <button type="submit" name="language" value="en"\n                     class="active">\n                     EN\n                 </button>\n\n                <button type="submit" name="language" value="fr"\n                    class="">\n                    FR\n                </button>\n\n                <button type="submit" name="language" value="rw"\n                    class="">\n                    RW\n                </button>\n            </form>\n        </div>\n    </header>\n\n    <main>\n        \n<div class="container">\n    <div class="card">\n        <div class="kicker">Explore</div>\n        <h1>Health condition directory</h1>\n        <p class="muted">Search and filter reliable information about sicknesses and health conditions.</p>\n\n        <form method="get" class="search-bar">\n            <div>\n                <label for="q">Search</label>\n                <input type="text" id="q" name="q" value="Malariya" placeholder="Search by name, symptom, or topic...">\n            </div>\n            <div>\n                <label for="category">Category</label>\n                <select id="category" name="category">\n                    <option value="">All categories</option>\n                    \n                    <option value="1" >Diseases</option>\n                    \n                </select>\n            </div>\n            <div class="actions" style="margin:0;">\n                <button class="btn btn-primary" type="submit">Search</button>\n                <a class="btn btn-secondary" href="/conditions/">Clear</a>\n            </div>\n        </form>\n\n        <div class="actions" style="margin-top:0;">\n            <a class="btn btn-secondary" href="/conditions/add/">Add condition</a>\n        </div>\n    </div>\n\n    <p class="meta" style="margin:1.25rem 0 .75rem;">0 results</p>\n\n    <div class="grid grid-3">\n        \n        <div class="card">No conditions found. Try another search or add a condition.</div>\n        \n    </div>\n</div>\n\n    </main>\n\n    <footer class="site-footer">\n        <div class="footer-inner">\n            <div>\n                <strong>Ubuzima Hub</strong> \xe2\x80\x94 a health education and awareness platform.\n            </div>\n            <div class="notice" style="max-width: 620px; margin: 0;">\n                Educational only: This information supports learning and awareness. It is not a diagnosis and does not replace advice from a qualified healthcare professional.\n            </div>\n        </div>\n    </footer>\n</body>\n</html>\n'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.144s
+
+FAILED (failures=2, errors=4)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
