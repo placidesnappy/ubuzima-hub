@@ -11,14 +11,28 @@ from django.utils.translation import get_language
 register = template.Library()
 
 
-@register.filter
+@register.filter(name="tr")
 def tr(obj, field):
-    """Return ``obj.translations['rw'][field]`` in Kinyarwanda, else ``obj.field``."""
+    """
+    Return the translated field according to the active language.
+    Supports Kinyarwanda and French.
+    Falls back to the original field if no translation exists.
+    """
+
     if obj is None:
         return ""
-    if (get_language() or "").lower().startswith("rw"):
-        translations = getattr(obj, "translations", None) or {}
-        kinyarwanda = translations.get("rw") or {}
-        if kinyarwanda.get(field):
-            return kinyarwanda[field]
+    # Get the currently active language
+    language = (get_language() or "").lower().split("-")[0]
+
+    # Get translations stored in the JSONField
+    translations = getattr(obj, "translations", {}) or {}
+
+    # Check the translation for the active language
+    if language in ("rw", "fr"):
+        translated_data = translations.get(language, {}) or {}
+
+        if translated_data.get(field):
+            return translated_data[field]
+
+    # Return the original field if translation is unavailable
     return getattr(obj, field, "") or ""
