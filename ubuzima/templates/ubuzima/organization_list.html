@@ -1,0 +1,29 @@
+{% extends "ubuzima/base.html" %}
+{% load i18n content_tags %}
+{% block title %}{% trans "Where to get help" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="kicker">{% trans "Services" %}</div>
+        <h1>{% trans "Where to get help" %}</h1>
+        <p class="muted">{% trans "Verified organizations and services, starting with Rwanda." %}</p>
+        <div class="actions" style="margin-top:0;">
+            <a class="btn btn-primary" href="{% url 'organization_create' %}">{% trans "Add organization" %}</a>
+        </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:1.25rem;">
+        {% for organization in organizations %}
+        <a class="condition-card" href="{% url 'organization_detail' organization.pk %}">
+            <span class="badge">{{ organization|tr:"country" }}</span>
+            <h3 style="margin-top:.7rem;">{{ organization|tr:"name" }}</h3>
+            <p class="summary">{{ organization|tr:"description"|truncatewords:18 }}</p>
+            <span class="foot"><span>{{ organization|tr:"location" }}</span><span class="read-more">{% trans "View details" %} &rarr;</span></span>
+        </a>
+        {% empty %}
+        <div class="card">{% trans "No organizations yet." %}</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "ubuzima/base.html" %}
+{% load i18n content_tags %}
+{% block title %}{% trans "Health categories" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="kicker">{% trans "Browse by topic" %}</div>
+        <h1>{% trans "Health categories" %}</h1>
+        <p class="muted">{% trans "Browse conditions by topic." %}</p>
+        <div class="actions" style="margin-top:0;">
+            <a class="btn btn-primary" href="{% url 'category_create' %}">{% trans "Add category" %}</a>
+        </div>
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>{% trans "Category" %}</th>
+                    <th>{% trans "Description" %}</th>
+                    <th>{% trans "Conditions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                <tr>
+                    <td>
+                        <a href="{% url 'category_detail' category.pk %}">
+                            <span class="pill-icon" style="width:34px;height:34px;font-size:1rem;display:inline-grid;vertical-align:middle;margin-right:.5rem;">{{ category.icon|default:"🩺" }}</span>
+                            <strong>{{ category|tr:"name" }}</strong>
+                        </a>
+                    </td>
+                    <td class="muted">{{ category|tr:"description"|default:"—"|truncatewords:18 }}</td>
+                    <td><span class="badge">{{ category.conditions.count }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="muted">{% trans "No categories yet." %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

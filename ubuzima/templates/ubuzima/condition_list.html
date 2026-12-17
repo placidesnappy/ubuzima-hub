@@ -1,0 +1,55 @@
+{% extends "ubuzima/base.html" %}
+{% load i18n content_tags %}
+{% block title %}{% trans "Health condition directory" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="kicker">{% trans "Explore" %}</div>
+        <h1>{% trans "Health condition directory" %}</h1>
+        <p class="muted">{% trans "Search and filter reliable information about sicknesses and health conditions." %}</p>
+
+        <form method="get" class="search-bar">
+            <div>
+                <label for="q">{% trans "Search" %}</label>
+                <input type="text" id="q" name="q" value="{{ query }}" placeholder="{% trans 'Search by name, symptom, or topic...' %}">
+            </div>
+            <div>
+                <label for="category">{% trans "Category" %}</label>
+                <select id="category" name="category">
+                    <option value="">{% trans "All categories" %}</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat.pk }}" {% if selected_category == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat|tr:"name" }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="actions" style="margin:0;">
+                <button class="btn btn-primary" type="submit">{% trans "Search" %}</button>
+                <a class="btn btn-secondary" href="{% url 'condition_list' %}">{% trans "Clear" %}</a>
+            </div>
+        </form>
+
+        <div class="actions" style="margin-top:0;">
+            <a class="btn btn-secondary" href="{% url 'condition_create' %}">{% trans "Add condition" %}</a>
+        </div>
+    </div>
+
+    <p class="meta" style="margin:1.25rem 0 .75rem;">{{ conditions|length }} {% trans "results" %}</p>
+
+    <div class="grid grid-3">
+        {% for condition in conditions %}
+        <a class="condition-card" href="{% url 'condition_detail' condition.pk %}">
+            <span class="badge">{{ condition.category|tr:"name" }}</span>
+            <h3 style="margin-top:.7rem;">{{ condition|tr:"name" }}</h3>
+            <p class="summary">{{ condition|tr:"summary"|truncatewords:20 }}</p>
+            <span class="foot">
+                <span>{{ condition|tr:"body_system"|default:"" }}</span>
+                <span class="read-more">{% trans "Read guide" %} &rarr;</span>
+            </span>
+        </a>
+        {% empty %}
+        <div class="card">{% trans "No conditions found. Try another search or add a condition." %}</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

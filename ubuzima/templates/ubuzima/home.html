@@ -1,0 +1,114 @@
+{% extends "ubuzima/base.html" %}
+{% load i18n content_tags %}
+{% block title %}{% trans "Ubuzima Hub — Health Education" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="hero">
+        <span class="eyebrow">{% trans "Learn. Understand. Act." %}</span>
+        <h1>{% trans "Understand your health, one condition at a time" %}</h1>
+        <p>{% trans "Explore clear, reliable information about health conditions, how they are prevented, and where to find trusted help." %}</p>
+        <div class="hero-actions">
+            <a class="btn btn-light" href="{% url 'condition_list' %}">{% trans "Explore conditions" %} &rarr;</a>
+            <a class="btn btn-ghost" href="{% url 'category_list' %}">{% trans "Browse categories" %}</a>
+        </div>
+    </section>
+
+    <section class="grid grid-4" style="margin-top: 1.5rem;">
+        <div class="card stat-card">
+            <div class="stat-value">{{ condition_count }}</div>
+            <div class="stat-label">{% trans "Health conditions" %}</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-value">{{ category_count }}</div>
+            <div class="stat-label">{% trans "Categories" %}</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-value">{{ organization_count }}</div>
+            <div class="stat-label">{% trans "Organizations" %}</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-value">{{ reference_count }}</div>
+            <div class="stat-label">{% trans "Sources" %}</div>
+        </div>
+    </section>
+
+    <section class="grid grid-3" style="margin-top: 1.25rem;">
+        <div class="card">
+            <span class="pill-icon">&#128218;</span>
+            <h3 style="margin-top:.8rem;">{% trans "Trusted information" %}</h3>
+            <p class="muted">{% trans "Based on authoritative health sources." %}</p>
+        </div>
+        <div class="card">
+            <span class="pill-icon">&#128161;</span>
+            <h3 style="margin-top:.8rem;">{% trans "Clear explanations" %}</h3>
+            <p class="muted">{% trans "Written for learners, not clinicians." %}</p>
+        </div>
+        <div class="card">
+            <span class="pill-icon">&#127969;</span>
+            <h3 style="margin-top:.8rem;">{% trans "Pathways to help" %}</h3>
+            <p class="muted">{% trans "Find legitimate organizations and services." %}</p>
+        </div>
+    </section>
+
+    <section style="margin-top: 2.5rem;">
+        <div class="kicker">{% trans "Browse by topic" %}</div>
+        <h2>{% trans "Popular categories" %}</h2>
+        <div class="grid grid-4">
+            {% for category in categories %}
+            <a class="category-tile" href="{% url 'category_detail' category.pk %}">
+                <span class="pill-icon">{{ category.icon|default:"🩺" }}</span>
+                <h3 style="margin:.7rem 0 .25rem;">{{ category|tr:"name" }}</h3>
+                <span class="meta">{{ category.conditions.count }} {% trans "conditions" %}</span>
+            </a>
+            {% empty %}
+            <div class="card">{% trans "No categories yet." %}</div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section style="margin-top: 2.5rem;">
+        <div class="kicker">{% trans "Start learning" %}</div>
+        <h2>{% trans "Recently added guides" %}</h2>
+        <div class="grid grid-3">
+            {% for condition in recent_conditions %}
+            <a class="condition-card" href="{% url 'condition_detail' condition.pk %}">
+                <span class="badge">{{ condition.category|tr:"name" }}</span>
+                <h3 style="margin-top:.7rem;">{{ condition|tr:"name" }}</h3>
+                <p class="summary">{{ condition|tr:"summary"|truncatewords:22 }}</p>
+                <span class="foot"><span>{{ condition.body_system|default:"" }}</span><span class="read-more">{% trans "Read guide" %} &rarr;</span></span>
+            </a>
+            {% empty %}
+            <div class="card">{% trans "No guides yet. Add the first condition." %}</div>
+            {% endfor %}
+        </div>
+        <div class="actions">
+            <a class="btn btn-secondary" href="{% url 'condition_list' %}">{% trans "View all conditions" %}</a>
+        </div>
+    </section>
+
+    <section class="grid" style="margin-top: 2.5rem; grid-template-columns: 1.4fr 1fr;">
+        <div class="card">
+            <div class="kicker">{% trans "Learn with structure" %}</div>
+            <h2>{% trans "How our guides are structured" %}</h2>
+            <p class="muted">{% trans "Quick overview, symptoms, causes, risk factors, prevention, misconceptions and facts, deeper learning, professional help and sources." %}</p>
+        </div>
+        <div class="card">
+            <h3>{% trans "Organizations you can trust" %}</h3>
+            <ul class="clean-list" style="list-style:none; padding:0; margin:.5rem 0 0;">
+                {% for organization in organizations %}
+                <li style="padding:.45rem 0; border-bottom:1px solid var(--line);">
+                    <a href="{% url 'organization_detail' organization.pk %}">{{ organization|tr:"name" }}</a>
+                    <span class="meta"> · {{ organization|tr:"country" }}</span>
+                </li>
+                {% empty %}
+                <li class="muted">{% trans "No organizations yet." %}</li>
+                {% endfor %}
+            </ul>
+            <div class="actions" style="margin-top:1rem;">
+                <a class="btn btn-secondary" href="{% url 'organization_list' %}">{% trans "See all organizations" %}</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

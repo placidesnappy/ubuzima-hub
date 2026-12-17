@@ -1,0 +1,125 @@
+{% extends "ubuzima/base.html" %}
+{% load i18n content_tags %}
+{% block title %}{{ condition|tr:"name" }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="actions" style="margin:0 0 1.25rem;">
+        <a href="{% url 'condition_list' %}">&larr; {% trans "Back to conditions" %}</a>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+        <div class="kicker">{% trans "Health guide" %}</div>
+        <span class="badge">{{ condition.category|tr:"name" }}</span>
+        <h1 style="margin:.7rem 0 .4rem;">{{ condition|tr:"name" }}</h1>
+        <p class="meta">
+            {% if condition.body_system %}{% trans "Body system" %}: {{ condition|tr:"body_system" }} &middot; {% endif %}
+            {% trans "Last reviewed" %}: {{ condition.last_reviewed|date:"d M Y"|default:"—" }}
+        </p>
+        <div class="notice">
+            {% trans "Educational only: This information supports learning and awareness. It is not a diagnosis and does not replace advice from a qualified healthcare professional." %}
+        </div>
+    </div>
+
+    <div class="detail-layout">
+        <article class="card">
+            <div class="article-section">
+                <h3><span class="section-number">1</span>{% trans "Quick overview" %}</h3>
+                <p>{{ condition|tr:"summary"|linebreaks }}</p>
+            </div>
+            <div class="article-section">
+                <h3><span class="section-number">2</span>{% trans "Common symptoms" %}</h3>
+                <p>{{ condition|tr:"symptoms"|linebreaks }}</p>
+            </div>
+            <div class="article-section">
+                <h3><span class="section-number">3</span>{% trans "Causes" %}</h3>
+                <p>{{ condition|tr:"causes"|linebreaks }}</p>
+            </div>
+            {% if condition.risk_factors %}
+            <div class="article-section">
+                <h3><span class="section-number">4</span>{% trans "Risk factors" %}</h3>
+                <p>{{ condition|tr:"risk_factors"|linebreaks }}</p>
+            </div>
+            {% endif %}
+            {% if condition.effects %}
+            <div class="article-section">
+                <h3><span class="section-number">5</span>{% trans "Effects & complications" %}</h3>
+                <p>{{ condition|tr:"effects"|linebreaks }}</p>
+            </div>
+            {% endif %}
+            {% if condition.prevention %}
+            <div class="article-section">
+                <h3><span class="section-number">6</span>{% trans "Prevention" %}</h3>
+                <p>{{ condition|tr:"prevention"|linebreaks }}</p>
+            </div>
+            {% endif %}
+            {% if condition.misconceptions or condition.facts %}
+            <div class="article-section">
+                <h3><span class="section-number">7</span>{% trans "Misconceptions & facts" %}</h3>
+                {% if condition.misconceptions %}
+                <p><strong>{% trans "Common misconceptions" %}:</strong> {{ condition|tr:"misconceptions" }}</p>
+                {% endif %}
+                {% if condition.facts %}
+                <p><strong>{% trans "Facts" %}:</strong> {{ condition|tr:"facts" }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+            {% if condition.more_details %}
+            <div class="article-section">
+                <h3><span class="section-number">8</span>{% trans "Deeper understanding" %}</h3>
+                <p>{{ condition|tr:"more_details"|linebreaks }}</p>
+            </div>
+            {% endif %}
+            {% if condition.professional_help %}
+            <div class="article-section">
+                <h3><span class="section-number">9</span>{% trans "When to seek professional help" %}</h3>
+                <p>{{ condition|tr:"professional_help"|linebreaks }}</p>
+            </div>
+            {% endif %}
+
+            <div class="article-section">
+                <h3><span class="section-number">10</span>{% trans "Sources & further reading" %}</h3>
+                <ul class="clean-list" style="list-style:none; padding:0; margin:0;">
+                    {% for reference in references %}
+                    <li style="padding:.8rem 0; border-bottom:1px solid var(--line);">
+                        <strong>{{ reference.title }}</strong>
+                        {% if reference.publisher %}<span class="meta"> — {{ reference.publisher }}</span>{% endif %}
+                        {% if reference.year %}<span class="meta"> ({{ reference.year }})</span>{% endif %}
+                        {% if reference.url %} &middot; <a href="{{ reference.url }}" target="_blank" rel="noopener">{% trans "View source" %} &nearr;</a>{% endif %}
+                        &middot; <a href="{% url 'reference_delete' reference.pk %}">{% trans "Delete" %}</a>
+                    </li>
+                    {% empty %}
+                    <li class="muted">{% trans "No sources listed yet." %}</li>
+                    {% endfor %}
+                </ul>
+                <div class="actions" style="margin-top:1rem;">
+                    <a class="btn btn-secondary" href="{% url 'reference_create' condition.pk %}">{% trans "Add source" %}</a>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="btn btn-primary" href="{% url 'condition_update' condition.pk %}">{% trans "Edit" %}</a>
+                <a class="btn btn-danger" href="{% url 'condition_delete' condition.pk %}">{% trans "Delete" %}</a>
+            </div>
+        </article>
+
+        <aside>
+            <div class="card aside-card">
+                <h3>{% trans "At a glance" %}</h3>
+                <p class="meta">{% trans "Category" %}: <a href="{% url 'category_detail' condition.category.pk %}">{{ condition.category|tr:"name" }}</a></p>
+                {% if condition.body_system %}<p class="meta">{% trans "Body system" %}: {{ condition|tr:"body_system" }}</p>{% endif %}
+                <hr style="border:0; border-top:1px solid var(--line); margin:1rem 0;">
+
+                <h3>{% trans "Where to get help" %}</h3>
+                <ul>
+                    {% for organization in organizations %}
+                    <li><a href="{% url 'organization_detail' organization.pk %}"><strong>{{ organization|tr:"name" }}</strong></a> <span class="meta">{{ organization|tr:"country" }}</span></li>
+                    {% empty %}
+                    <li class="muted">{% trans "No organizations linked yet." %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

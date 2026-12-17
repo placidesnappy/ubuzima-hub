@@ -1,0 +1,505 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuzima Hub 1.0\n"
+"Language: rw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Navigation and shared text ---
+msgid "Ubuzima Hub"
+msgstr "Ubuzima Hub"
+
+msgid "Ubuzima Hub — Health Education"
+msgstr "Ubuzima Hub — Uburezi bw'Ubuzima"
+
+msgid "Ubuzima Hub — a health education and awareness platform."
+msgstr "Ubuzima Hub — urubuga rwo kwigisha no kumenyekanisha ubuzima."
+
+msgid "a health education and awareness platform."
+msgstr "urubuga rwo kwigisha no kumenyekanisha ubuzima."
+
+msgid "Health education for everyone"
+msgstr "Uburezi bw'ubuzima kwa buri wese"
+
+msgid "Educational only: This information supports learning and awareness. It is not a diagnosis and does not replace advice from a qualified healthcare professional."
+msgstr "Nka nyigisho gusa: Iyi ngingo ifasha kwiga no kumenyekanisha. Ntabwo ari isuzuma rya muganga, kandi ntisimbuza inama z'umuganga w'inzobere."
+
+msgid "Home"
+msgstr "Ahabanza"
+
+msgid "Conditions"
+msgstr "Indwara"
+
+msgid "Categories"
+msgstr "Ibyiciro"
+
+msgid "Organizations"
+msgstr "Imiryango"
+
+msgid "Admin"
+msgstr "Ubuyobozi"
+
+msgid "Language"
+msgstr "Ururimi"
+
+# --- Home ---
+msgid "Learn. Understand. Act."
+msgstr "Wiga. Sobanukirwa. Gira igikorwa."
+
+msgid "Understand your health, one condition at a time"
+msgstr "Sobanukirwa ubuzima bwawe, indwara imwe kuri imwe"
+
+msgid "Explore clear, reliable information about health conditions, how they are prevented, and where to find trusted help."
+msgstr "Shakisha amakuru asobanutse kandi yizewe ku ndwara, uko zirindwa, n'aho ubona ubufasha bwizewe."
+
+msgid "Explore conditions"
+msgstr "Shakisha indwara"
+
+msgid "Browse categories"
+msgstr "Reba ibyiciro"
+
+msgid "Trusted information"
+msgstr "Amakuru yizewe"
+
+msgid "Based on authoritative health sources."
+msgstr "Ishingiye ku masoko yemewe y'ubuzima."
+
+msgid "Clear explanations"
+msgstr "Ibisobanuro bisobanutse"
+
+msgid "Written for learners, not clinicians."
+msgstr "Byandikiwe abiga, si abaganga."
+
+msgid "Pathways to help"
+msgstr "Inzira zo kubona ubufasha"
+
+msgid "Find legitimate organizations and services."
+msgstr "Bona imiryango na serivisi byemewe."
+
+msgid "Health conditions"
+msgstr "Indwara"
+
+msgid "Sources"
+msgstr "Inkomoko"
+
+msgid "Browse by topic"
+msgstr "Shakisha ku mutwe"
+
+msgid "Popular categories"
+msgstr "Ibyiciro bizwi cyane"
+
+msgid "conditions"
+msgstr "indwara"
+
+msgid "No categories yet."
+msgstr "Nta byiciro biriho."
+
+msgid "Start learning"
+msgstr "Tangira kwiga"
+
+msgid "Recently added guides"
+msgstr "Inyigisho ziheruka"
+
+msgid "No guides yet. Add the first condition."
+msgstr "Nta nyigisho ziriho. Ongera indwara ya mbere."
+
+msgid "Read guide"
+msgstr "Soma inyigisho"
+
+msgid "View all conditions"
+msgstr "Reba indwara zose"
+
+msgid "Learn with structure"
+msgstr "Wiga muri gahunda"
+
+msgid "How our guides are structured"
+msgstr "Uko inyigisho zacu zateguwe"
+
+msgid "Quick overview, symptoms, causes, risk factors, prevention, misconceptions and facts, deeper learning, professional help and sources."
+msgstr "Incamake y'ibanze, ibimenyetso, impamvu, ibyongera ibyago, kwirinda, imyumvire ikosa n'ukuri, kwiga byimbitse, ubufasha bwa muganga n'inkomoko."
+
+msgid "Organizations you can trust"
+msgstr "Imiryango wizewe"
+
+msgid "No organizations yet."
+msgstr "Nta miryango iriho."
+
+msgid "See all organizations"
+msgstr "Reba imiryango yose"
+
+# --- Condition directory and detail ---
+msgid "Health condition directory"
+msgstr "Urutonde rw'indwara"
+
+msgid "Explore"
+msgstr "Shakisha"
+
+msgid "Search and filter reliable information about sicknesses and health conditions."
+msgstr "Shakisha kandi uyungurure amakuru yizewe ku burwayi n'ubuzima."
+
+msgid "Search"
+msgstr "Shakisha"
+
+msgid "Search by name, symptom, or topic..."
+msgstr "Shakisha ku izina, ikimenyetso cyangwa mutwe..."
+
+msgid "Category"
+msgstr "Icyiciro"
+
+msgid "All categories"
+msgstr "Ibyiciro byose"
+
+msgid "Clear"
+msgstr "Hanagura"
+
+msgid "Add condition"
+msgstr "Ongera indwara"
+
+msgid "results"
+msgstr "ibisubizo"
+
+msgid "No conditions found. Try another search or add a condition."
+msgstr "Nta ndwara yabonetse. Gerageza gushakisha ukundi cyangwa wongere indwara."
+
+msgid "Health guide"
+msgstr "Ubuyobozi bw'ubuzima"
+
+msgid "Body system"
+msgstr "Sisitemu y'umubiri"
+
+msgid "Last reviewed"
+msgstr "Iheruka kusuzumwa"
+
+msgid "Quick overview"
+msgstr "Incamake y'ibanze"
+
+msgid "Common symptoms"
+msgstr "Ibimenyetso bisanzwe"
+
+msgid "Causes"
+msgstr "Impamvu"
+
+msgid "Risk factors"
+msgstr "Ibyongera ibyago"
+
+msgid "Effects & complications"
+msgstr "Ingaruka n'ibibazo bivuka"
+
+msgid "Prevention"
+msgstr "Kwirinda"
+
+msgid "Misconceptions & facts"
+msgstr "Imyumvire ikosa n'ukuri"
+
+msgid "Common misconceptions"
+msgstr "Imyumvire ikosa isanzwe"
+
+msgid "Facts"
+msgstr "Ukuri"
+
+msgid "Deeper understanding"
+msgstr "Kwiga byimbitse"
+
+msgid "When to seek professional help"
+msgstr "Igihe cyo kubona ubufasha bwa muganga"
+
+msgid "Sources & further reading"
+msgstr "Inkomoko n'indi nyigisho"
+
+msgid "View source"
+msgstr "Reba inkomoko"
+
+msgid "No sources listed yet."
+msgstr "Nta nkomoko yatangajwe."
+
+msgid "Add source"
+msgstr "Ongera inkomoko"
+
+msgid "At a glance"
+msgstr "Muri make"
+
+msgid "Where to get help"
+msgstr "Aho ubona ubufasha"
+
+msgid "No organizations linked yet."
+msgstr "Nta miryango ihujwe n'iyi ndwara."
+
+msgid "Back to conditions"
+msgstr "Subira ku ndwara"
+
+msgid "Edit"
+msgstr "Hindura"
+
+msgid "Delete"
+msgstr "Gusiba"
+
+# --- Categories ---
+msgid "Health categories"
+msgstr "Ibyiciro by'ubuzima"
+
+msgid "Browse conditions by topic."
+msgstr "Reba indwara ku mutwe."
+
+msgid "Add category"
+msgstr "Ongera icyiciro"
+
+msgid "Description"
+msgstr "Ibisobanuro"
+
+msgid "Back to categories"
+msgstr "Subira ku byiciro"
+
+msgid "Add a condition"
+msgstr "Ongera indwara"
+
+msgid "Conditions in this category"
+msgstr "Indwara muri iki cyiciro"
+
+msgid "No conditions in this category yet."
+msgstr "Nta ndwara muri iki cyiciro."
+
+msgid "Add a Category"
+msgstr "Ongera icyiciro"
+
+msgid "Update a Category"
+msgstr "Hindura icyiciro"
+
+msgid "Delete category"
+msgstr "Gusiba icyiciro"
+
+msgid "Delete this category?"
+msgstr "Gusiba iki cyiciro?"
+
+# --- Condition forms ---
+msgid "Condition"
+msgstr "Indwara"
+
+msgid "Add a Condition"
+msgstr "Ongera indwara"
+
+msgid "Update a Condition"
+msgstr "Hindura indwara"
+
+msgid "Complete each section in English, then add Kinyarwanda text in the translation field as a JSON object."
+msgstr "Uzuze buri gice mu Cyongereza, hanyuma wongere inyandiko y'Ikinyarwanda mu mpamba y'ubuhinduzi nka JSON."
+
+msgid "Delete condition"
+msgstr "Gusiba indwara"
+
+msgid "Delete this condition?"
+msgstr "Gusiba iyi ndwara?"
+
+msgid "Add a source for this guide"
+msgstr "Ongera inkomoko kuri iyi nyigisho"
+
+msgid "Use authoritative sources such as WHO, ministries of health or academic institutions."
+msgstr "Koresha inkomoko yemewe nka OMS, minisiteri z'ubuzima cyangwa ibigo bya siyansi."
+
+msgid "Delete source"
+msgstr "Gusiba inkomoko"
+
+msgid "Delete this source?"
+msgstr "Gusiba iyi nkomoko?"
+
+# --- Shared actions/messages ---
+msgid "Save"
+msgstr "Bika"
+
+msgid "Cancel"
+msgstr "Hagarara"
+
+msgid "This cannot be undone."
+msgstr "Ibi ntibishobora kugarurwa."
+
+msgid "Its conditions will be deleted too."
+msgstr "Indwara zawo nazo zizasibwa."
+
+msgid "Yes, delete"
+msgstr "Yego, gusiba"
+
+# --- Organizations ---
+msgid "Services"
+msgstr "Serivisi"
+
+msgid "Add organization"
+msgstr "Ongera umuryango"
+
+msgid "Verified organizations and services, starting with Rwanda."
+msgstr "Imiryango na serivisi byemewe, guhera mu Rwanda."
+
+msgid "View details"
+msgstr "Reba ibisobanuro"
+
+msgid "Back to organizations"
+msgstr "Subira ku miryango"
+
+msgid "Phone"
+msgstr "Telefoni"
+
+msgid "Website"
+msgstr "Urubuga"
+
+msgid "About"
+msgstr "Ibyerekeye"
+
+msgid "Services offered"
+msgstr "Serivisi zitangwa"
+
+msgid "Related health conditions"
+msgstr "Indwara zijyanye"
+
+msgid "No conditions linked yet."
+msgstr "Nta ndwara ihujwe."
+
+msgid "Country"
+msgstr "Igihugu"
+
+msgid "Location"
+msgstr "Aho iherereye"
+
+msgid "Always confirm services and opening times with the organization directly."
+msgstr "Buri gihe uhamye serivisi n'amasaha yo gufungura ukoresheje umuryango ubwawo."
+
+msgid "Organization"
+msgstr "Umuryango"
+
+msgid "Add an Organization"
+msgstr "Ongera umuryango"
+
+msgid "Update an Organization"
+msgstr "Hindura umuryango"
+
+msgid "Delete organization"
+msgstr "Gusiba umuryango"
+
+msgid "Delete this organization?"
+msgstr "Gusiba uyu muryango?"
+
+# --- Model field labels and help text (admin / forms) ---
+msgid "name"
+msgstr "izina"
+
+msgid "description"
+msgstr "ibisobanuro"
+
+msgid "icon (emoji)"
+msgstr "ikimenyetso (emoji)"
+
+msgid "A small emoji shown on category cards, e.g. 🫁."
+msgstr "Ikimenyetso gito kigaragara ku makadi y'ibyiciro, urugero 🫁."
+
+msgid "Kinyarwanda translation"
+msgstr "Ubuhinduzi mu Kinyarwanda"
+
+msgid "categories"
+msgstr "ibyiciro"
+
+msgid "quick overview"
+msgstr "incamake y'ibanze"
+
+msgid "Short overview for quick understanding."
+msgstr "Incamake ngufi yo kumva vuba."
+
+msgid "body system"
+msgstr "sisitemu y'umubiri"
+
+msgid "Body system or area affected (e.g. Respiratory system)."
+msgstr "Sisitemu cyangwa igice cy'umubiri cyangiritse (urugero: sisitemu y'ubuhumekero)."
+
+msgid "symptoms"
+msgstr "ibimenyetso"
+
+msgid "Common signs and symptoms."
+msgstr "Ibimenyetso n'ibindi byagaragarira."
+
+msgid "causes"
+msgstr "impamvu"
+
+msgid "Known causes and contributing factors."
+msgstr "Impamvu zizwi n'ibindi bigira uruhare."
+
+msgid "risk factors"
+msgstr "ibyongera ibyago"
+
+msgid "Factors that raise the chance of illness."
+msgstr "Ibintu byongera amahirwe yo kurwara."
+
+msgid "effects and complications"
+msgstr "ingaruka n'ibibazo bivuka"
+
+msgid "How the condition can affect the body over time."
+msgstr "Uko indwara ishobora kugira ingaruka ku mubiri mu gihe."
+
+msgid "prevention"
+msgstr "kwirinda"
+
+msgid "Evidence-based prevention or risk reduction."
+msgstr "Kwirinda cyangwa kugabanya ibyago bishingiye ku buhanga."
+
+msgid "common misconceptions"
+msgstr "imyumvire ikosa isanzwe"
+
+msgid "Common misunderstandings about this condition."
+msgstr "Imyumvire ikosa isanzwe kuri iyi ndwara."
+
+msgid "facts"
+msgstr "ukuri"
+
+msgid "Evidence-based clarifications and key facts."
+msgstr "Ibisobanuro n'ukuri bifite ishingiro."
+
+msgid "deeper understanding"
+msgstr "kwiga byimbitse"
+
+msgid "Expanded educational material and research notes."
+msgstr "Inyigisho zirambuye n'ibyanditswe mu bushakashatsi."
+
+msgid "when to seek professional help"
+msgstr "igihe cyo kubona ubufasha bwa muganga"
+
+msgid "Guidance on when an assessment by a professional is appropriate."
+msgstr "Ubuyobozi ku gihe cyo kubonwa n'umuganga w'inzobere."
+
+msgid "created at"
+msgstr "yaremewe"
+
+msgid "title"
+msgstr "umutwe"
+
+msgid "publisher"
+msgstr "uwashicikije"
+
+msgid "link"
+msgstr "ihuza"
+
+msgid "year"
+msgstr "umwaka"
+
+msgid "condition"
+msgstr "indwara"
+
+msgid "country"
+msgstr "igihugu"
+
+msgid "location"
+msgstr "aho iherereye"
+
+msgid "website"
+msgstr "urubuga"
+
+msgid "phone"
+msgstr "telefoni"
+
+msgid "services offered"
+msgstr "serivisi zitangwa"
+
+msgid "What this organization can help with."
+msgstr "Icyo uyu muryango ufasha."
+
+msgid "conditions"
+msgstr "indwara"
+
+msgid "Health conditions this organization can help with."
+msgstr "Indwara uyu muryango ufasha."

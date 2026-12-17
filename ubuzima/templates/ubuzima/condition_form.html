@@ -1,0 +1,23 @@
+{% extends "ubuzima/base.html" %}
+{% load i18n content_tags %}
+{% block title %}{{ action }} {% trans "Condition" %}{% endblock %}
+
+{% block content %}
+<div class="container narrow">
+    <div class="card form-card">
+        {% if condition %}
+        <div class="kicker">{{ condition|tr:"name" }}</div>
+        {% endif %}
+        <h1>{% if action == "Add" %}{% trans "Add a Condition" %}{% else %}{% trans "Update a Condition" %}{% endif %}</h1>
+        <p class="muted">{% trans "Complete each section in English, then add Kinyarwanda text in the translation field as a JSON object." %}</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">{% trans "Save" %}</button>
+                <a class="btn btn-secondary" href="{% url 'condition_list' %}">{% trans "Cancel" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "ubuzima/base.html" %}
+{% load i18n %}
+{% block title %}{{ action }} {% trans "Category" %}{% endblock %}
+
+{% block content %}
+<div class="container narrow">
+    <div class="card form-card">
+        <div class="kicker">{% trans "Categories" %}</div>
+        <h1>{% if action == "Create" %}{% trans "Add a Category" %}{% else %}{% trans "Update a Category" %}{% endif %}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">{% trans "Save" %}</button>
+                <a class="btn btn-secondary" href="{% url 'category_list' %}">{% trans "Cancel" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

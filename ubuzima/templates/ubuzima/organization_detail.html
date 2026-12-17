@@ -1,0 +1,61 @@
+{% extends "ubuzima/base.html" %}
+{% load i18n content_tags %}
+{% block title %}{{ organization|tr:"name" }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="actions" style="margin:0 0 1.25rem;">
+        <a href="{% url 'organization_list' %}">&larr; {% trans "Back to organizations" %}</a>
+    </div>
+
+    <div class="detail-layout">
+        <div class="card">
+            <span class="badge">{{ organization|tr:"country" }}</span>
+            <h1 style="margin:.7rem 0 .4rem;">{{ organization|tr:"name" }}</h1>
+            <p class="meta">
+                {% if organization.location %}{{ organization|tr:"location" }} &middot; {% endif %}
+                {% if organization.phone %}{% trans "Phone" %}: {{ organization.phone }} &middot; {% endif %}
+                {% if organization.website %}<a href="{{ organization.website }}" target="_blank" rel="noopener">{% trans "Website" %} &nearr;</a>{% endif %}
+            </p>
+
+            <div class="article-section">
+                <h3>{% trans "About" %}</h3>
+                <p>{{ organization|tr:"description"|linebreaks }}</p>
+            </div>
+            {% if organization.services %}
+            <div class="article-section">
+                <h3>{% trans "Services offered" %}</h3>
+                <p>{{ organization|tr:"services"|linebreaks }}</p>
+            </div>
+            {% endif %}
+            <div class="article-section">
+                <h3>{% trans "Related health conditions" %}</h3>
+                <div class="grid grid-3" style="margin-top:1rem;">
+                    {% for condition in conditions %}
+                    <a class="condition-card" href="{% url 'condition_detail' condition.pk %}">
+                        <h3>{{ condition|tr:"name" }}</h3>
+                        <span class="meta">{{ condition.category|tr:"name" }}</span>
+                    </a>
+                    {% empty %}
+                    <div class="card">{% trans "No conditions linked yet." %}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="actions">
+                <a class="btn btn-primary" href="{% url 'organization_update' organization.pk %}">{% trans "Edit" %}</a>
+                <a class="btn btn-danger" href="{% url 'organization_delete' organization.pk %}">{% trans "Delete" %}</a>
+            </div>
+        </div>
+
+        <aside class="card aside-card">
+            <h3>{% trans "At a glance" %}</h3>
+            <p class="meta">{% trans "Country" %}: {{ organization|tr:"country" }}</p>
+            {% if organization.location %}<p class="meta">{% trans "Location" %}: {{ organization|tr:"location" }}</p>{% endif %}
+            {% if organization.phone %}<p class="meta">{% trans "Phone" %}: {{ organization.phone }}</p>{% endif %}
+            <div class="notice" style="margin-top:1rem;">
+                {% trans "Always confirm services and opening times with the organization directly." %}
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

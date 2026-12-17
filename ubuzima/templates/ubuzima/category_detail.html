@@ -1,0 +1,35 @@
+{% extends "ubuzima/base.html" %}
+{% load i18n content_tags %}
+{% block title %}{{ category|tr:"name" }}{% endblock %}
+
+{% block content %}
+<div class="container narrow">
+    <div class="card">
+        <div class="actions" style="margin:0 0 1rem;">
+            <a href="{% url 'category_list' %}">&larr; {% trans "Back to categories" %}</a>
+        </div>
+        <span class="pill-icon">{{ category.icon|default:"🩺" }}</span>
+        <h1 style="margin:.8rem 0 .5rem;">{{ category|tr:"name" }}</h1>
+        <p class="muted">{{ category|tr:"description"|default:"—" }}</p>
+        <div class="actions">
+            <a class="btn btn-secondary" href="{% url 'condition_create' %}">{% trans "Add a condition" %}</a>
+            <a class="btn btn-primary" href="{% url 'category_update' category.pk %}">{% trans "Edit" %}</a>
+            <a class="btn btn-danger" href="{% url 'category_delete' category.pk %}">{% trans "Delete" %}</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>{% trans "Conditions in this category" %}</h2>
+        <div class="grid grid-3" style="margin-top:1rem;">
+            {% for condition in conditions %}
+            <a class="condition-card" href="{% url 'condition_detail' condition.pk %}">
+                <h3>{{ condition|tr:"name" }}</h3>
+                <p class="summary">{{ condition|tr:"summary"|truncatewords:16 }}</p>
+            </a>
+            {% empty %}
+            <div class="card">{% trans "No conditions in this category yet." %}</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

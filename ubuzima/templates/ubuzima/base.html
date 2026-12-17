@@ -1,0 +1,54 @@
+{% load i18n static %}<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% trans 'Ubuzima Hub — a health education and awareness platform.' %}">
+    <title>{% block title %}{% trans "Ubuzima Hub" %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'ubuzima/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                </span>
+                <span>Ubuzima Hub<small>{% trans "Health education for everyone" %}</small></span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="{% url 'home' %}">{% trans "Home" %}</a>
+                <a href="{% url 'condition_list' %}">{% trans "Conditions" %}</a>
+                <a href="{% url 'category_list' %}">{% trans "Categories" %}</a>
+                <a href="{% url 'organization_list' %}">{% trans "Organizations" %}</a>
+                <a href="{% url 'admin:index' %}">{% trans "Admin" %}</a>
+            </nav>
+
+            <form action="{% url 'set_language' %}" method="post" class="lang-switch" aria-label="{% trans 'Language' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" name="language" value="en" class="{% if request.LANGUAGE_CODE == 'en' %}active{% endif %}">EN</button>
+                <button type="submit" name="language" value="rw" class="{% if request.LANGUAGE_CODE == 'rw' %}active{% endif %}">RW</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong>Ubuzima Hub</strong> — {% trans "a health education and awareness platform." %}
+            </div>
+            <div class="notice" style="max-width: 620px; margin: 0;">
+                {% trans "Educational only: This information supports learning and awareness. It is not a diagnosis and does not replace advice from a qualified healthcare professional." %}
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
