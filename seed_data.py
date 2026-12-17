@@ -1,12 +1,13 @@
-"""Seed Ubuzima Hub with bilingual educational example content.
+"""Seed Ubuzima Hub with English, Kinyarwanda and French example content.
 
 The script is safe to rerun: existing seeded rows are refreshed rather than
 duplicated. Run it after ``manage.py migrate``:
 
     ../venv/bin/python seed_data.py
 
-All condition text is educational and includes a reminder that it is not a
-diagnosis. Sources point to authoritative public-health pages.
+English remains the original content. Kinyarwanda and French translations are
+stored in each model's translations JSONField. All condition text is educational
+and is not a diagnosis. Sources point to authoritative public-health pages.
 """
 
 import os
@@ -236,6 +237,218 @@ CONDITIONS = [
         "rw_prevention": (
             "Guhabwa urukingo buri mwaka igihe rwasabwa, koga amaboko, gufunga umunwa "
             "igihe ukorora, guhumekereza neza no kuguma mu rugo urwaye."
+        ),
+        "rw_misconceptions": "Imyumvire ikosa: flu ni umuhogo usanzwe.",
+        "rw_facts": (
+            "Ukuri: flu itangira vuba kandi ikunze kuzana umuriro n'ububabare bw'imitsi; "
+            "umuhogo usanzwe uba woroshye."
+        ),
+        "rw_more_details": (
+            "Virusi y'flu ihinduka uko igihe gihita, ni yo mpamvu urukingo ruvugururwa buri "
+            "gihe. Imiti igabanya virusi ishobora gufasha abari mu kaga cyane cyane "
+            "igitangiranye kare."
+        ),
+        "rw_professional_help": (
+            "Bona muganga niba ubuhumekero bugoranye, umuriro mwinshi ukomeje, cyangwa "
+            "umuntu ari mu itsinda ry'ibaga."
+        ),
+    },
+    {
+        "name": "Asthma",
+        "category": "Respiratory health",
+        "summary": (
+            "Asthma is a long-term condition in which the airways become inflamed and "
+            "narrow, causing episodes of wheezing, coughing and breathlessness."
+        ),
+        "body_system": "Airways and lungs",
+        "symptoms": (
+            "Wheezing, coughing (often at night), chest tightness and shortness of breath. "
+            "Symptoms can vary from day to day."
+        ),
+        "causes": (
+            "Asthma develops from a mix of genetic and environmental factors. Episodes may "
+            "be triggered by allergens, smoke, exercise, cold air or infections."
+        ),
+        "risk_factors": (
+            "A family history of asthma, allergies, smoking or second-hand smoke, and "
+            "repeated respiratory infections."
+        ),
+        "effects": (
+            "Poorly controlled asthma can limit activity, disturb sleep and lead to severe "
+            "attacks that require emergency care."
+        ),
+        "prevention": (
+            "Avoid known triggers, use prescribed controller medicines as directed, keep a "
+            "reliever available and review the treatment plan regularly."
+        ),
+        "misconceptions": (
+            "Myth: people with asthma can never take part in sport or physical activity."
+        ),
+        "facts": (
+            "Fact: with good control, many people with asthma exercise regularly and live "
+            "active lives."
+        ),
+        "more_details": (
+            "Chronic inflammation makes the airways sensitive. During an attack, the muscle "
+            "around them tightens and the lining swells. Controller and quick-relief "
+            "medicines have different roles."
+        ),
+        "professional_help": (
+            "Seek urgent help if breathlessness is severe, if speaking is difficult, or if a "
+            "reliever medicine is not helping."
+        ),
+        "rw_name": "Asima",
+        "rw_summary": (
+            "Asima ni indwara idakira aho imiyoboro y'ubuhumekero yubyibwe kandi igakara, "
+            "bigatera ukugotoba, inkorora no kubura ubuhumekero."
+        ),
+        "rw_body_system": "Imiyoboro y'ubuhumekero n'ibihaha",
+        "rw_symptoms": (
+            "Ukugotoba, inkorora (akenshi nijoro), kumva isharara mu gituza no kubura "
+            "ubuhumekero. Ibimenyetso bishobora guhinduka ku munsi."
+        ),
+        "rw_causes": (
+            "Asima ivuka ku kuvanga ibintu by'umurage n'ibidukikije. Ibitera ibibazo "
+            "bishobora kuba ivumbi, umwotsi, imyitozo ngororamubiri, imbeho cyangwa indwara."
+        ),
+        "rw_risk_factors": (
+            "Kuba mu muryango ufite asima, allergies, kuyubagiza umwotsi w'itabi, no "
+            "kurwara indwara z'ubuhumekero kenshi."
+        ),
+        "rw_effects": (
+            "Asima itagenzurwa neza ishobora kubuza gukora ibikorwa, kuvutsa uburyohe "
+            "bw'ubuzima no kuzana ibitero bikomeye bisaba ubuvuzi bwihuse."
+        ),
+        "rw_prevention": (
+            "Kwirinda ibintu bizwi bitanga ibibazo, gukoresha imiti yagenwe na muganga "
+            "nk'uko yateganyijwe, kugira umuti w'ubuhumekero hafi no kugenzura gahunda "
+            "y'ubuvuzi buri gihe."
+        ),
+        "rw_misconceptions": (
+            "Imyumvire ikosa: abafite asima ntibabasha gukora imyitozo ngororamubiri."
+        ),
+        "rw_facts": (
+            "Ukuri: asima igenzurwa neza, abantu benshi bakora imyitozo kandi babayeho "
+            "ubuzima bukora."
+        ),
+        "rw_more_details": (
+            "Kubyibwa k'igihe kirekire bituma imiyoboro y'ubuhumekero iba yoroshye kwibabaza. "
+            "Mu gitero, itsamba riyikikije rikara kandi imbere rirubyibwa. Imiti "
+            "irinda n'iyihutisha ubuhumekero bifite uruhare rutandukanye."
+        ),
+        "rw_professional_help": (
+            "Saba ubuvuzi bwihuse niba kubura ubuhumekero bikomeye, kuvuga bigoranye, "
+            "cyangwa umuti w'ubuhumekero utagira akamaro."
+        ),
+    },
+    {
+        "name": "Hypertension (high blood pressure)",
+        "category": "Chronic conditions",
+        "summary": (
+            "Hypertension means blood pressure that stays too high over time. It often has "
+            "no symptoms, but it raises the risk of heart attack, stroke and kidney disease."
+        ),
+        "body_system": "Heart and blood vessels",
+        "symptoms": (
+            "Usually no symptoms. Some people have headaches, dizziness or nosebleeds, but "
+            "these are not reliable signs."
+        ),
+        "causes": (
+            "For most adults, the cause is a mix of genetics, age, salt intake, weight, "
+            "physical activity and other health conditions."
+        ),
+        "risk_factors": (
+            "High salt intake, excess weight, low physical activity, tobacco, harmful alcohol "
+            "use, stress and a family history of hypertension."
+        ),
+        "effects": (
+            "Over years, high pressure can damage the heart, brain, kidneys and eyes, even "
+            "when no symptoms are felt."
+        ),
+        "prevention": (
+            "Reduce salt, eat more fruits and vegetables, be active, maintain a healthy "
+            "weight, avoid tobacco and limit alcohol."
+        ),
+        "misconceptions": (
+            "Myth: if you feel fine, your blood pressure must be normal."
+        ),
+        "facts": (
+            "Fact: hypertension is usually silent; regular measurement is the only reliable "
+            "way to know your blood pressure."
+        ),
+        "more_details": (
+            "Blood pressure is written as two numbers, for example 120/80 mmHg. The top "
+            "number is pressure when the heart beats; the lower number is pressure between "
+            "beats. Treatment decisions depend on repeated readings and overall risk."
+        ),
+        "professional_help": (
+            "Have your blood pressure checked regularly. Seek care for very high readings "
+            "with chest pain, breathlessness, weakness or vision changes."
+        ),
+        "rw_name": "Umuvuduko w'amaraso mwinshi",
+        "rw_summary": (
+            "Umuvuduko w'amaraso mwinshi ni uko amaraso akomeza kugira ingufu nyinshi "
+            "igihe kirekire. Ubusanzwe ntibigaragaza ibimenyetso, ariko wongera ibyago "
+            "by'umutima, ubwonko n'impyiko."
+        ),
+        "rw_body_system": "Umutima n'imiyoboro y'amaraso",
+        "rw_symptoms": (
+            "Ubusanzwe nta bimenyetso. Bamwe babona kubabara umutwe, kuzungutswa cyangwa "
+            "amaraso mu nkindo, ariko sibyo bipimo byizewe."
+        ),
+        "rw_causes": (
+            "Ku bantu benshi, impamvu ni uruvange rw'umurage, imyaka, ubunyu buke "
+            "cyangwa bwinshi mu biribwa, ibiro, imyitozo ngororamubiri n'izindi ndwara."
+        ),
+        "rw_risk_factors": (
+            "Kurya ubunyu bwinshi, kuba umubyibzi, kutagira imyitozo, kunywa itabi, "
+            "kunywa inzoga nyinshi, guhangayika no kuba mu muryango ufite umuvuduko "
+            "w'amaraso mwinshi."
+        ),
+        "rw_effects": (
+            "Mu myaka, umuvuduko mwinshi ushobora kwangiza umutima, ubwonko, impyiko "
+            "n'amaso n'ubwo utabona ibimenyetso."
+        ),
+        "rw_prevention": (
+            "Kugabanya ubunyu, kurya imbuto n'imboga, gukora imyitozo, kugira ibiro "
+            "bikwiye, kureka itabi no kugabanya inzoga."
+        ),
+        "rw_misconceptions": (
+            "Imyumvire ikosa: niba wumva ugutoya neza, umuvuduko wawe usize urutonde."
+        ),
+        "rw_facts": (
+            "Ukuri: umuvuduko w'amaraso mwinshi uba udatanga ibimenyetso; kuwupima buri "
+            "gihe ni yo nzira yizewe yo kuwumenya."
+        ),
+        "rw_more_details": (
+            "Umuvuduko wandikwa n'ibibazo bibiri, urugero 120/80 mmHg. Iya mbere ni "
+            "ingufu amaraso afite igihe umutima utera, iya kabiri ni hagati y'ubute. "
+            "Ubuvuzi bushingira ku bipimo byinshi n'ibyago byose."
+        ),
+        "rw_professional_help": (
+            "Pimisha umuvuduko w'amaraso buri gihe. Saba ubuvuzi niba ibipimo biri hejuru "
+            "cyane kandi hari ububabare bw'igituza, kubura ubuhumekero, kugwingira cyangwa "
+            "impinduka mu maso."
+        ),
+    },
+    {
+        "name": "Type 2 diabetes",
+        "category": "Chronic conditions",
+        "summary": (
+            "Type 2 diabetes is a long-term condition where the body has difficulty using "
+            "insulin well, leading to high blood sugar. It can be managed with lifestyle "
+            "changes, medicines and regular checks."
+        ),
+        "body_system": "Metabolism and blood vessels",
+        "symptoms": (
+            "Increased thirst, passing urine often, tiredness, blurred vision and slow "
+            "healing of wounds. Some people have no symptoms at first."
+        ),
+        "causes": (
+            "The body becomes resistant to insulin and later may not make enough insulin. "
+            "Genetics, excess weight and low activity all contribute."
+        ),
+       , guhumekereza neza no kuguma mu rugo urwaye."
         ),
         "rw_misconceptions": "Imyumvire ikosa: flu ni umuhogo usanzwe.",
         "rw_facts": (
