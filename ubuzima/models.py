@@ -12,10 +12,13 @@ class Category(models.Model):
         help_text=_("A small emoji shown on category cards, e.g. 🫁."),
     )
     translations = models.JSONField(
-        _("Kinyarwanda translation"),
+        _("Content translations"),
         default=dict,
         blank=True,
-        help_text=_('e.g. {"rw": {"name": "...", "description": "..."}}'),
+        help_text=_(
+            'e.g. {"rw": {"name": "..."}, '
+            '"fr": {"name": "..."}}'
+        ),
     )
 
     class Meta:
