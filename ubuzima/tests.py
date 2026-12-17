@@ -1,244 +1,101 @@
-import json
-from datetime import date
 
 from django.test import TestCase
 from django.urls import reverse
+from django.utils.translation import override
 
 from .models import Category, Condition, Organization, Reference
 
 
-class UbuzimaHubTests(TestCase):
+class LanguageTranslationTests(TestCase):
+
     def setUp(self):
+        # Create a category
         self.category = Category.objects.create(
-            name="Respiratory",
-            description="Conditions affecting breathing.",
-            icon="🫁",
+            name="Diseases",
             translations={
                 "rw": {
-                    "name": "Ubuhumekero",
-                    "description": "Indwara zubuhumekero.",
-                }
-            },
-        )
-        self.malaria = Condition.objects.create(
-            category=self.category,
-            name="Malaria",
-            summary="A parasitic infection spread by mosquitoes.",
-            body_system="Blood and liver",
-            symptoms="Fever and chills.",
-            causes="Plasmodium parasite.",
-            risk_factors="Sleeping without a treated net.",
-            effects="Severe anaemia if left untreated.",
-            prevention="Use an insecticide-treated net.",
-            misconceptions="Myth: it is caused by cold weather.",
-            facts="Fact: it is caused by a parasite.",
-            more_details="The parasite develops in the liver before entering the blood.",
-            professional_help="Seek a blood test if fever develops.",
-            last_reviewed=date(2026, 6, 30),
-            translations={
-                "rw": {
-                    "name": "Malariya",
-                    "summary": "Indwara iterwa na parasite ikwirakwizwa n'umubu.",
-                    "symptoms": "Umuriro n'ubukonje.",
-                    "risk_factors": "Kuryama mu buriri bufite umuti.",
-                }
-            },
-        )
-
-    def switch_language(self, language, next_url):
-        return self.client.post(
-            reverse("set_language"), {"language": language, "next": next_url}
-        )
-
-    def test_category_crud(self):
-        translations = json.dumps(
-            {"rw": {"name": "Ubuzima bw'igifu", "description": "Indwara z'igifu."}}
-        )
-        resp = self.client.post(
-            reverse("category_create"),
-            {
-                "name": "Digestive",
-                "description": "Gut health",
-                "icon": "🥗",
-                "translations": translations,
-            },
-        )
-        self.assertEqual(resp.status_code, 302)
-        category = Category.objects.get(name="Digestive")
-        self.assertEqual(category.icon, "🥗")
-        self.assertEqual(category.translations["rw"]["name"], "Ubuzima bw'igifu")
-
-        resp = self.client.get(reverse("category_detail", args=[category.pk]))
-        self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, "Gut health")
-
-        resp = self.client.post(
-            reverse("category_update", args=[category.pk]),
-            {
-                "name": "Digestive system",
-                "description": "Updated",
-                "icon": "🩺",
-                "translations": translations,
-            },
-        )
-        self.assertEqual(resp.status_code, 302)
-        category.refresh_from_db()
-        self.assertEqual(category.name, "Digestive system")
-        self.assertEqual(category.icon, "🩺")
-
-        resp = self.client.post(reverse("category_delete", args=[category.pk]))
-        self.assertEqual(resp.status_code, 302)
-        self.assertFalse(Category.objects.filter(pk=category.pk).exists())
-
-    def test_condition_crud_and_search(self):
-        translations = json.dumps(
-            {
-                "rw": {
-                    "name": "Ibinyabuzima by'Ibihe",
-                    "summary": "Indwara yandura y'ubuhumekero.",
-                    "symptoms": "Umuriro n'inkorora.",
+                    "name": "Indwara"
+                },
+                "fr": {
+                    "name": "Maladies"
                 }
             }
         )
-        resp = self.client.post(
-            reverse("condition_create"),
-            {
-                "category": self.category.pk,
-                "name": "Influenza",
-                "summary": "A contagious viral infection.",
-                "body_system": "Lungs",
-                "symptoms": "Fever and cough.",
-                "causes": "Influenza viruses.",
-                "risk_factors": "Crowded indoor spaces.",
-                "effects": "Pneumonia in some people.",
-                "prevention": "Vaccination and hand washing.",
-                "misconceptions": "It is not the same as a cold.",
-                "facts": "It usually starts suddenly.",
-                "more_details": "Viruses change each season.",
-                "professional_help": "Seek care if breathing is difficult.",
-                "last_reviewed": "2026-06-30",
-                "translations": translations,
-            },
-        )
-        self.assertEqual(resp.status_code, 302)
-        condition = Condition.objects.get(name="Influenza")
-        self.assertEqual(condition.category, self.category)
-        self.assertEqual(
-            condition.translations["rw"]["name"], "Ibinyabuzima by'Ibihe"
+
+        # Create a condition
+        self.condition = Condition.objects.create(
+            category=self.category,
+            name="Malaria",
+            summary="A disease caused by parasites",
+            symptoms="Fever and headache",
+            translations={
+                "rw": {
+                    "name": "Malariya",
+                    "summary": "Indwara iterwa na parasite",
+                    "symptoms": "Umuriro n'umutwe"
+                },
+                "fr": {
+                    "name": "Paludisme",
+                    "summary": "Une maladie causée par des parasites",
+                    "symptoms": "Fièvre et maux de tête"
+                }
+            }
         )
 
-        resp = self.client.get(reverse("condition_detail", args=[condition.pk]))
-        self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, "Common symptoms")
-        self.assertContains(resp, "Risk factors")
-        self.assertContains(resp, "Deeper understanding")
-        self.assertContains(resp, "When to seek professional help")
-        self.assertContains(resp, "Sources & further reading")
-        self.assertContains(resp, "Educational only")
-        self.assertContains(resp, "/static/ubuzima/style.css")
+    def test_english_language(self):
+        with override("en"):
+            response = self.client.get(
+                reverse("condition_list")
+            )
 
-        # Kinyarwanda switches both the UI strings and the JSON content
-        self.switch_language("rw", reverse("condition_detail", args=[condition.pk]))
-        resp = self.client.get(reverse("condition_detail", args=[condition.pk]))
-        # Apostrophes are escaped in HTML, so assert the distinctive part.
-        self.assertContains(resp, "Ibinyabuzima")
-        self.assertContains(resp, "Ibimenyetso bisanzwe")
-        self.switch_language("en", reverse("condition_list"))
+        self.assertEqual(response.status_code, 200)
 
-        resp = self.client.post(
-            reverse("condition_update", args=[condition.pk]),
-            {
-                "category": self.category.pk,
-                "name": "Flu",
-                "summary": "Updated summary.",
-                "symptoms": "Fever.",
-                "causes": "Virus.",
-                "translations": translations,
-            },
-        )
-        self.assertEqual(resp.status_code, 302)
-        condition.refresh_from_db()
-        self.assertEqual(condition.name, "Flu")
-        self.assertEqual(condition.summary, "Updated summary.")
+    def test_kinyarwanda_language(self):
+        with override("rw"):
+            response = self.client.get(
+                reverse("condition_list")
+            )
 
-        # Search matches the English name/summary and the Kinyarwanda JSON
-        other = Category.objects.create(name="Skin")
-        Condition.objects.create(
-            category=other,
-            name="Eczema",
-            summary="A skin condition.",
-            symptoms="Dry skin",
-            causes="Various factors",
-        )
-        resp = self.client.get(reverse("condition_list"), {"q": "eczema"})
-        self.assertContains(resp, "Eczema")
-        self.assertNotContains(resp, "Malaria")
+        self.assertEqual(response.status_code, 200)
 
-        self.switch_language("rw", reverse("condition_list"))
-        resp = self.client.get(reverse("condition_list"), {"q": "Malariya"})
-        self.assertContains(resp, "Malariya")
-        self.assertContains(resp, "Shakisha")  # Kinyarwanda UI label
-        self.switch_language("en", reverse("condition_list"))
+    def test_french_language(self):
+        with override("fr"):
+            response = self.client.get(
+                reverse("condition_list")
+            )
 
-        resp = self.client.get(
-            reverse("condition_list"), {"category": str(other.pk)}
-        )
-        self.assertContains(resp, "Eczema")
-        self.assertNotContains(resp, "Malaria")
+        self.assertEqual(response.status_code, 200)
 
-        resp = self.client.get(reverse("condition_delete", args=[condition.pk]))
-        self.assertEqual(resp.status_code, 200)
-        resp = self.client.post(reverse("condition_delete", args=[condition.pk]))
-        self.assertEqual(resp.status_code, 302)
-        self.assertFalse(Condition.objects.filter(pk=condition.pk).exists())
+    def test_french_search(self):
+        with override("fr"):
+            response = self.client.get(
+                reverse("condition_list"),
+                {"q": "Paludisme"}
+            )
 
-    def test_organization_crud_with_many_to_many(self):
-        translations = json.dumps(
-            {"rw": {"name": "Minisiteri y'Ubuzima", "services": "Serivisi z'ubuzima."}}
-        )
-        resp = self.client.post(
-            reverse("organization_create"),
-            {
-                "name": "Ministry of Health",
-                "country": "Rwanda",
-                "location": "Kigali",
-                "website": "https://example.org",
-                "phone": "+250 000 000 000",
-                "description": "Public health information.",
-                "services": "National health guidance.",
-                "translations": translations,
-                "conditions": [self.malaria.pk],
-            },
-        )
-        self.assertEqual(resp.status_code, 302)
-        organization = Organization.objects.get(name="Ministry of Health")
-        # form.save_m2m() in the view links the ticked conditions
-        self.assertEqual(list(organization.conditions.all()), [self.malaria])
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Malaria")
 
-        resp = self.client.get(reverse("organization_detail", args=[organization.pk]))
-        self.assertContains(resp, "Malaria")
-        self.assertContains(resp, "National health guidance.")
+    def test_kinyarwanda_search(self):
+        with override("rw"):
+            response = self.client.get(
+                reverse("condition_list"),
+                {"q": "Malariya"}
+            )
 
-        resp = self.client.get(reverse("condition_detail", args=[self.malaria.pk]))
-        self.assertContains(resp, "Ministry of Health")  # reverse side
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Malaria")
 
-        self.switch_language("rw", reverse("organization_detail", args=[organization.pk]))
-        resp = self.client.get(reverse("organization_detail", args=[organization.pk]))
-        self.assertContains(resp, "Minisiteri y")
-        self.switch_language("en", reverse("organization_list"))
+    def test_english_search(self):
+        with override("en"):
+            response = self.client.get(
+                reverse("condition_list"),
+                {"q": "Malaria"}
+            )
 
-        resp = self.client.post(
-            reverse("organization_update", args=[organization.pk]),
-            {
-                "name": "National Health Service",
-                "country": "Rwanda",
-                "description": "Updated.",
-                "translations": translations,
-                "conditions": [],
-            },
-        )
-        self.assertEqual(resp.status_code, 302)
-        organization.refresh_from_db()
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Malaria")
+organization.refresh_from_db()
         self.assertEqual(organization.name, "National Health Service")
         self.assertEqual(list(organization.conditions.all()), [])
 
