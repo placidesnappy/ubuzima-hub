@@ -4,7 +4,7 @@ Django looks for compiled catalogues in locale/<lang>/LC_MESSAGES/django.mo.
 On this machine the gettext tools (msgfmt) are not installed, so this small
 script writes the binary .mo file directly from the source .po file.
 
-Usage:  python compile_translations.py
+Usage:  python compile_translations.py 
 """
 
 import ast
