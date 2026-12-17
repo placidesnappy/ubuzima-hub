@@ -13,26 +13,21 @@ register = template.Library()
 
 @register.filter(name="tr")
 def tr(obj, field):
-    """
-    Return the translated field according to the active language.
-    Supports Kinyarwanda and French.
-    Falls back to the original field if no translation exists.
-    """
+    """Return content in the active language."""
 
     if obj is None:
         return ""
-    # Get the currently active language
-    language = (get_language() or "").lower().split("-")[0]
 
-    # Get translations stored in the JSONField
+    language = (get_language() or "en").lower().split("-")[0]
+
     translations = getattr(obj, "translations", {}) or {}
 
-    # Check the translation for the active language
     if language in ("rw", "fr"):
         translated_data = translations.get(language, {}) or {}
 
-        if translated_data.get(field):
-            return translated_data[field]
+        translated_value = translated_data.get(field)
 
-    # Return the original field if translation is unavailable
+        if translated_value:
+            return translated_value
+
     return getattr(obj, field, "") or ""
