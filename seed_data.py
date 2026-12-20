@@ -882,7 +882,7 @@ CONDITIONS = [
             "nyuma yo kuba hafi cyane umuntu wanduye igihe kirekire."
         ),
         "rw_risk_factors": (
-            "Kuba hafi y'umuntu ufite igiturika cyandura, ubudahangarwa buke, "
+            "Kuba hafi y'umuntu ufite igituntu cyandura, ubudahangarwa buke, "
             "kubura umwuka uhagije, kwegerana cyane no kugira indyo idahagije."
         ),
         "rw_effects": (
@@ -894,14 +894,14 @@ CONDITIONS = [
             "n'imiti yo kwirinda ku bantu bayikeneye."
         ),
         "rw_misconceptions": (
-            "Imyumvire ikosa: igiturika gikomoka ku murage cyangwa ku biribwa gusa."
+            "Imyumvire ikosa: igituntu gikomoka ku murage cyangwa ku biribwa gusa."
         ),
         "rw_facts": (
-            "Ukuri: igiturika giterwa na bagiteri kandi gikwirakwizwa mu kirere; "
+            "Ukuri: igituntu giterwa na bagiteri kandi gikwirakwizwa mu kirere; "
             "abenshi banduye ntibarwara."
         ),
         "rw_more_details": (
-            "Bagiteri z'igiturika zishobora kuba zidafite ibikorwa mu mubiri imyaka "
+            "Bagiteri z'igituntu zishobora kuba zidafite ibikorwa mu mubiri imyaka "
             "myinshi. Uburere bukoresha imiti nyinshi mu mezi menshi, kandi ibimenyetso "
             "bishobora kugabanuka mbere y'uko indwara isi neza."
         ),
