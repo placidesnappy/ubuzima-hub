@@ -1,4 +1,4 @@
-
+from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
 from django.utils.translation import override
@@ -44,10 +44,8 @@ class LanguageTranslationTests(TestCase):
         self.assertContains(response, "Malaria")
 
     def test_kinyarwanda_language(self):
-        with override("rw"):
-            response = self.client.get(
-                reverse("condition_list")
-            )
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "rw"
+        response = self.client.get(reverse("condition_list"))
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Malariya")
