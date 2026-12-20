@@ -27,23 +27,24 @@
                 <a href="{% url 'admin:index' %}">{% trans "Admin" %}</a>
             </nav>
 
-            <form action="{% url 'set_language' %}" method="post" class="lang-switch" aria-label="{% trans 'Language' %}">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                 <button type="submit" name="language" value="en"
-                     class="{% if request.LANGUAGE_CODE == 'en' %}active{% endif %}">
-                     EN
-                 </button>
+            <form action="{% url 'set_language' %}" method="post"
+                class="lang-switch" aria-label="{% trans 'Language' %}">
 
-                <button type="submit" name="language" value="fr"
-                    class="{% if request.LANGUAGE_CODE == 'fr' %}active{% endif %}">
-                    FR
+                {% csrf_token %}
+
+                <input type="hidden" name="next"
+                    value="{{ request.get_full_path }}">
+
+                <button type="submit" name="language" value="en"
+                    class="{% if request.LANGUAGE_CODE == 'en' %}active{% endif %}">
+                    EN
                 </button>
 
                 <button type="submit" name="language" value="rw"
                     class="{% if request.LANGUAGE_CODE == 'rw' %}active{% endif %}">
                     RW
                 </button>
+
             </form>
         </div>
     </header>

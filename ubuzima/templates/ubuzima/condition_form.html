@@ -11,7 +11,7 @@
         <h1>{% if action == "Add" %}{% trans "Add a Condition" %}{% else %}{% trans "Update a Condition" %}{% endif %}</h1>
         <p class="muted">
     Complete each section in English, then add Kinyarwanda
-    and French translations in the translation field as a JSON object.
+    and translations in the translation field as a JSON object.
         </p>
         <form method="post">
             {% csrf_token %}

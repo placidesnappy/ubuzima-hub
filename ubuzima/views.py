@@ -119,49 +119,39 @@ def category_delete(request, pk):
 
 def condition_list(request):
 
-    # Load conditions together with their categories
     conditions = Condition.objects.select_related("category")
 
     query = request.GET.get("q", "").strip()
     category_id = request.GET.get("category", "")
 
-    # Detect the currently selected language
     language = (get_language() or "en").lower().split("-")[0]
 
     if query:
 
-        # Search original English content
+        # Search English content
         matches = (
             Q(name__icontains=query)
             | Q(summary__icontains=query)
             | Q(symptoms__icontains=query)
         )
 
-        # Search Kinyarwanda or French translations
-        if language in ("rw", "fr"):
+        # Also search Kinyarwanda translations
+        if language == "rw":
 
             matches |= Q(
-                **{
-                    f"translations__{language}__name__icontains": query
-                }
+                translations__rw__name__icontains=query
             )
 
             matches |= Q(
-                **{
-                    f"translations__{language}__summary__icontains": query
-                }
+                translations__rw__summary__icontains=query
             )
 
             matches |= Q(
-                **{
-                    f"translations__{language}__symptoms__icontains": query
-                }
+                translations__rw__symptoms__icontains=query
             )
 
-        # Apply the search results
         conditions = conditions.filter(matches)
 
-    # Filter conditions by selected category
     if category_id.isdigit():
         conditions = conditions.filter(
             category_id=int(category_id)

@@ -1,9 +1,4 @@
-"""Template helpers for language-aware model content.
-
-UI strings use Django's normal gettext translations. Content written by editors
-lives in a JSONField on each model, so this filter picks the Kinyarwanda version
-when that language is active and falls back to the original text otherwise.
-"""
+"""Template helpers for English and Kinyarwanda content."""
 
 from django import template
 from django.utils.translation import get_language
@@ -22,12 +17,13 @@ def tr(obj, field):
 
     translations = getattr(obj, "translations", {}) or {}
 
-    if language in ("rw", "fr"):
-        translated_data = translations.get(language, {}) or {}
+    if language == "rw":
+        translated_data = translations.get("rw", {}) or {}
 
         translated_value = translated_data.get(field)
 
         if translated_value:
             return translated_value
 
+    # English is the default language.
     return getattr(obj, field, "") or ""

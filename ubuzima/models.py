@@ -15,10 +15,7 @@ class Category(models.Model):
         _("Content translations"),
         default=dict,
         blank=True,
-        help_text=_(
-            'e.g. {"rw": {"name": "..."}, '
-            '"fr": {"name": "..."}}'
-        ),
+        help_text=_('e.g. {"rw": {"name": "..."}}'),
     )
 
     class Meta:
