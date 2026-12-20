@@ -866,9 +866,9 @@ CONDITIONS = [
             "Seek testing if a cough lasts more than two weeks or if you have been in close "
             "contact with a person who has TB."
         ),
-        "rw_name": "Igiturika (TB)",
+        "rw_name": "Igituntu (TB)",
         "rw_summary": (
-            "Igiturika ni indwara ya bagiteri ikunda kwibasira ibihaha. Ikwirakwizwa "
+            "Igituntu ni indwara ya bagiteri ikunda kwibasira ibihaha. Ikwirakwizwa "
             "mu kirere umuntu wanduye akorora. Ivurwa neza niba imiti yose yafashwe "
             "kugeza ihereje."
         ),
